@@ -1,0 +1,12 @@
+# Local credentials and Android debug signing key: never commit.
+.private/
+android/.debug/
+*.keystore
+*.jks
+# Local builds and APK releases.
+.gradle/
+**/build/
+android/*.apk
+android/local.properties
+node_modules/
+.DS_Store

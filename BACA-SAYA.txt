@@ -1,0 +1,30 @@
+YUKCATION — THREADS CONTENT BANK
+
+Menjalankan dashboard
+1. Ekstrak seluruh isi ZIP, jangan pisahkan index.html dari folder fonts, icons, seed.json, manifest.webmanifest, dan sw.js.
+2. Jalankan folder ini melalui server web lokal atau hosting HTTPS. Contoh: buka terminal di folder ini, lalu jalankan `python3 -m http.server 8000` dan buka http://localhost:8000/.
+3. Pada dashboard baru, pilih “Muat 42 kartu dari seed.json” lalu “Import”. Data tidak dimuat secara otomatis agar data yang sudah ada tidak tertimpa.
+
+Penting
+- Posting dan penjadwalan ke Threads tetap dilakukan manual. Centang hanya mengubah status di dashboard; tombol Urungkan tersedia sementara setelah pemindahan.
+- Data kerja tersimpan di localStorage browser untuk alamat situs/perangkat tersebut. Jika pindah browser, perangkat, atau alamat situs, ekspor backup JSON dari dashboard lama dan impor ke dashboard baru. Menghapus data browser dapat menghapus data kerja. Simpan backup secara rutin.
+- PWA/offline membutuhkan localhost atau HTTPS. Setelah halaman pertama terbuka dan service worker terpasang, aset aplikasi disimpan untuk penggunaan offline.
+- Tanggal dan jam tayang untuk hitung mundur dihitung sebagai WIB (UTC+7). Tanggal mulai ditetapkan di Pengaturan.
+- Batch 1 dan backup JSON disertakan. Tautan generik Popok Renang sudah diperbaiki ke halaman produknya; teks dan status lainnya dipertahankan.
+
+Kode otomatis
+- Formulir tambah menyiapkan slot setelah hari dan jam terakhir yang pernah digunakan. Kode posting pertama mengikuti format D01#08#P1; untuk jam dengan menit, misalnya 09.30, formatnya D01#0930#P1.
+- Hari dan jam yang sudah pernah digunakan tidak dapat dipakai ulang pada kartu baru. Riwayat ikut tersimpan di backup JSON; perintah Hapus Semua menghapus riwayat itu juga. Riwayat sebelum fitur ini hanya bisa dibaca dari kartu atau backup yang masih tersedia.
+- Tanggal tayang dihitung dari tanggal mulai Hari 1 yang disimpan di Pengaturan. Kode kartu lama tidak berubah jika hari dan jamnya tidak diubah.
+
+Persiapan Android
+- Sumber proyek Kotlin dan APK debug uji ada di folder android/. Penyimpanan folder lokal sudah disiapkan tetapi belum diuji di HP Android. Upload/update Google Drive belum tersedia. Lihat android/README.md sebelum mencoba APK; gunakan data contoh dulu.
+
+Perbaikan tautan Batch 1
+- Ke-14 tautan Popok Renang sekarang menuju https://yukcation.com/essentials/popok-renang/. Tautan Sunscreen dan Sepatu Air tetap menuju halaman produk masing-masing.
+- Data Popok Renang yang sudah tersimpan di dashboard ini diperbaiki otomatis saat versi terbaru dibuka. Status, tanggal, dan teks selain tautan dipertahankan; tautan produk spesifik yang sudah berbeda tidak diganti.
+- Perbaikan ini tidak mengubah utas yang sudah dipublikasikan atau dijadwalkan di Threads, dan tidak memperbarui ZIP lama di Google Drive. Periksa konten yang sudah ditempel di Threads secara terpisah.
+
+Status tayang
+- Di Dijadwalkan, tombol Tandai Sudah Tayang baru aktif saat tanggal dan jam Postingan Pertama tiba (WIB, berdasarkan jam perangkat). Tanpa tanggal mulai yang valid, tombol tetap nonaktif.
+- Perubahan status dan arsip memerlukan konfirmasi; aplikasi tidak menjadwalkan atau membatalkan posting di Threads secara otomatis.
