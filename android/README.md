@@ -1,6 +1,10 @@
 # Yukcation Threads Bank — Android
 
-## Status v0.4.0
+## Status v0.4.1
+
+APK v0.4.1 tersedia di GitHub Releases dan `releases/Yukcation-Threads-v0.4.1.apk`. Perubahan dan hasil uji audit visual dijelaskan di `bukti-audit/README.md`; tanda tangan sama dengan v0.4.0 dan versionCode 5. APK belum diuji pada perangkat Android nyata.
+
+## Riwayat v0.4.0
 
 `releases/Yukcation-Threads-v0.4.0.apk` adalah APK release untuk penggunaan pribadi, bukan build debug. APK tidak debuggable dan ditandatangani dengan sertifikat yang sama seperti APK uji v0.2 dan v0.3. Nomor versi meningkat sehingga seharusnya bisa dipasang sebagai update di atas v0.2/v0.3; tetap ekspor backup JSON sebelum memperbarui. APK uji pertama memakai sertifikat berbeda.
 
