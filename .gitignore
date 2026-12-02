@@ -10,3 +10,6 @@ android/*.apk
 android/local.properties
 node_modules/
 .DS_Store
+
+# APK sidecar artifacts are generated locally.
+*.idsig
