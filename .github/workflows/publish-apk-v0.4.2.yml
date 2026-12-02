@@ -1,0 +1,27 @@
+name: Publish APK v0.4.2
+
+on:
+  push:
+    tags:
+      - 'v0.4.2'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tagged commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify signed APK checksum
+        run: cd releases && sha256sum --check SHA256SUMS-v0.4.2.txt
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "releases/Yukcation-Threads-v0.4.2.apk" \
+            "releases/SHA256SUMS-v0.4.2.txt" \
+            --title "Threads Content Bank v0.4.2" \
+            --notes-file releases/RELEASE-NOTES-v0.4.2.md

@@ -1,6 +1,10 @@
 # Yukcation Threads Bank — Android
 
-## Status v0.4.1
+## Status v0.4.2
+
+APK v0.4.2 memakai adaptive launcher icon kalender Yukcation dan memiliki versionCode 6. Tanda tangannya sama dengan v0.4.1. Build dan lint berhasil; pemasangan serta tampilan ikon pada HP belum diuji langsung.
+
+## Riwayat v0.4.1
 
 APK v0.4.1 tersedia di GitHub Releases dan `releases/Yukcation-Threads-v0.4.1.apk`. Perubahan dan hasil uji audit visual dijelaskan di `bukti-audit/README.md`; tanda tangan sama dengan v0.4.0 dan versionCode 5. APK belum diuji pada perangkat Android nyata.
 

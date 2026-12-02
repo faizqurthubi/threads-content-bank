@@ -1,6 +1,6 @@
 // Service worker: cache-first app shell so the dashboard opens with no network.
 // Bump CACHE_NAME whenever index.html changes so clients pick up the new file.
-const CACHE_NAME = 'threads-bank-shell-v9';
+const CACHE_NAME = 'threads-bank-shell-v10';
 const ASSETS = [
   './',
   './index.html',

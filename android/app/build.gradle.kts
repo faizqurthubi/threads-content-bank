@@ -10,8 +10,8 @@ android {
         applicationId = "com.yukcation.threadsbank"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.4.1"
+        versionCode = 6
+        versionName = "0.4.2"
     }
     // Local debug-only key keeps test APK upgrades compatible. Never use for release.
     val debugKey = rootProject.file(".debug/debug.keystore")
