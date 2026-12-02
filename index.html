@@ -287,11 +287,11 @@ body{font-size:15px;padding-bottom:40px} button,input,select,textarea{font-famil
 
 /* Card typography and hierarchy: date/time as metadata, code and product as the title. */
 .card{gap:10px}.card-meta{font-size:13px;line-height:1.45;color:#c5c5c5;font-weight:500}.card-title{font-size:17px;line-height:1.35;font-weight:700;letter-spacing:-.015em;margin:0 0 3px;overflow-wrap:anywhere}.card-status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.schedule-date{font-size:13px;color:#ddd;font-weight:500}.post-block-head{font-size:14px;font-weight:600}.copy-btn{font-size:14px}.checklist-row{font-size:14px}.card-actions .btn{font-size:13px}.compact-details summary{font-size:14px;font-weight:500;justify-content:space-between;gap:10px;color:#ddd;list-style:none}.compact-details summary::-webkit-details-marker{display:none}.compact-details summary::before{content:none!important}.details-chevron{width:18px;height:18px;transition:transform .2s ease}.compact-details[open] .details-chevron{transform:rotate(180deg)}
-.eligibility-hint{margin:0;font-size:13px;line-height:1.45;color:#c3c3c3}.card.card-refreshing{opacity:.35;transition:opacity .18s ease;pointer-events:none}
-.card.card-departing{overflow:hidden;pointer-events:none;transition:opacity .18s ease,transform .18s ease,height .30s ease .14s,padding .30s ease .14s,border-width .30s ease .14s,margin-bottom .30s ease .14s}
+.eligibility-hint{margin:0;font-size:13px;line-height:1.45;color:#c3c3c3}.card.card-refreshing{opacity:.35;transition:opacity .30s ease;pointer-events:none}
+.card.card-departing{overflow:hidden;pointer-events:none;transition:opacity .30s ease,transform .30s ease,height .55s ease .25s,padding .55s ease .25s,border-width .55s ease .25s,margin-bottom .55s ease .25s}
 .card.card-departed{opacity:0;transform:translateY(-8px);height:0!important;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;margin-bottom:-12px}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}html.force-card-motion .card.card-departing{transition:opacity .30s ease,transform .30s ease,height .55s ease .25s,padding .55s ease .25s,border-width .55s ease .25s,margin-bottom .55s ease .25s!important}html.force-card-motion .card.card-refreshing{transition:opacity .30s ease!important}}
 
 </style>
 </head>
@@ -622,7 +622,7 @@ function openModal(opts){
 }
 function closeModal(){
   var b = document.getElementById('activeModalBackdrop');
-  if(b){ b.remove(); if(modalReturnFocus && modalReturnFocus.isConnected) modalReturnFocus.focus(); modalReturnFocus=null; }
+  if(b){ b.remove(); if(modalReturnFocus && modalReturnFocus.isConnected){try{modalReturnFocus.focus({preventScroll:true});}catch(e){modalReturnFocus.focus();}} modalReturnFocus=null; }
 }
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeModal();
@@ -725,6 +725,7 @@ function checkForSeedFile(){
 }
 
 function render(){
+  document.documentElement.classList.toggle('force-card-motion',!!state.settings.forceCardMotion);
   populateFilterOptions();
   var f = getFilterState();
   var all = state.threads;
@@ -985,9 +986,9 @@ function confirmMoveToScheduled(t){
 function animateCardDeparture(id, complete, gridId, remainsInView){
   gridId=gridId || 'gridBank';
   var card=Array.from(document.querySelectorAll('#'+gridId+' .card')).find(function(el){return el.dataset.id===id;});
-  var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches && !state.settings.forceCardMotion;
   if(!card || reduced || document.hidden){complete();return;}
-  if(remainsInView){ card.classList.add('card-refreshing');window.setTimeout(complete,200);return; }
+  if(remainsInView){ card.classList.add('card-refreshing');window.setTimeout(complete,320);return; }
   var next=card.nextElementSibling || card.previousElementSibling;
   var focusTarget=next && next.querySelector('input,button,summary');
   if(!focusTarget){var tab=gridId==='gridScheduled'?'scheduled':gridId==='gridDone'?'done':'bank';focusTarget=document.querySelector('#tabs [data-tab="'+tab+'"]');}
@@ -998,8 +999,9 @@ function animateCardDeparture(id, complete, gridId, remainsInView){
   card.style.height=card.getBoundingClientRect().height+'px';
   // Force a layout between the measured height and the collapsed state.
   card.getBoundingClientRect();
-  requestAnimationFrame(function(){ card.classList.add('card-departed'); });
-  window.setTimeout(complete, 480);
+  var finished=false, fallback=window.setTimeout(finish,2500);
+  function finish(){if(finished)return;finished=true;window.clearTimeout(fallback);complete();}
+  requestAnimationFrame(function(){if(!card.isConnected){finish();return;}card.classList.add('card-departed');window.setTimeout(finish,850);});
 }
 
 function confirmDeleteOne(t){
@@ -1547,8 +1549,10 @@ function openDeleteAllModal(){
 function openSettingsModal(){
   var body =
     '<div class="form-field"><label>Tanggal Mulai (Hari 1)</label><input type="hidden" id="fStartDate" value="'+(state.settings.startDate||'')+'"><button class="btn date-display" type="button" id="dateToggle">Pilih tanggal</button><div id="calendarPanel" hidden></div>' +
-    '<span class="form-hint">Opsional. Dipakai hanya untuk menghitung hitung mundur di halaman Dijadwalkan. Tanpa ini, kartu tetap tampil dengan label Belum Tayang.</span></div>' +
+    '<span class="form-hint">Dipakai menghitung tanggal dan hitung mundur. Tanpa tanggal, tombol Tandai Sudah Tayang tetap nonaktif.</span></div>' +
     '<div class="form-field"><label><input type="checkbox" id="fShowArchived" '+(state.settings.showArchived?'checked':'')+'> Tampilkan kartu yang sudah diarsipkan di halaman Selesai</label></div>' +
+    '<div class="form-field"><label><input type="checkbox" id="fForceCardMotion" '+(state.settings.forceCardMotion?'checked':'')+'> Tetap tampilkan animasi kartu saat sistem mengurangi gerakan</label><span class="form-hint" id="motionHint"></span></div>' +
+    '<div class="form-field"><span class="form-hint">Versi dashboard: 0.4.0</span></div>' +
     '<div class="page-note" style="margin-top:4px;">' + icon('info') + '<span>Data tersimpan di localStorage perangkat ini. Kalau cache/data browser dibersihkan, data ikut hilang &mdash; lakukan Export Backup JSON secara rutin dan simpan filenya di Drive.</span></div>';
   openModal({
     title: 'Pengaturan',
@@ -1556,9 +1560,13 @@ function openSettingsModal(){
     footerHtml: '<button class="btn" data-close-modal type="button">Batal</button><button class="btn btn-primary" id="btnSaveSettings" type="button">Simpan</button>',
     onMount: function(modal){
       initCalendar(modal);
+      var systemReduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      modal.querySelector('#motionHint').textContent=systemReduced?'Perangkat saat ini meminta pengurangan gerakan; aktifkan pilihan ini jika tetap ingin melihat animasi kartu.':'Perangkat saat ini tidak meminta pengurangan gerakan.';
       modal.querySelector('#btnSaveSettings').addEventListener('click', function(){
         state.settings.startDate = modal.querySelector('#fStartDate').value || null;
         state.settings.showArchived = modal.querySelector('#fShowArchived').checked;
+        state.settings.forceCardMotion = modal.querySelector('#fForceCardMotion').checked;
+        document.documentElement.classList.toggle('force-card-motion',state.settings.forceCardMotion);
         saveState();
         render();
         closeModal();
@@ -1691,6 +1699,7 @@ setInterval(function(){
 function boot(){
   try { state = loadState(); } catch(e) { storageFatal(e.message); return; }
   rememberUsedSlots();
+  document.documentElement.classList.toggle('force-card-motion',!!state.settings.forceCardMotion);
   var repairedLinks = repairSwimDiaperLinks();
   if(repairedLinks) saveState();
   buildStaticUi();

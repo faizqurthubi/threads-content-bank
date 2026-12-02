@@ -1,41 +1,36 @@
-# Yukcation Threads Bank — APK Android uji
+# Yukcation Threads Bank — Android
 
-## Status
+## Status v0.4.0
 
-`Yukcation-Threads-UJI-v0.3.apk` adalah **APK debug untuk pengujian**, bukan rilis final. Versi ini menambahkan konfirmasi dan animasi di Dijadwalkan/Selesai, serta mengunci tombol Sudah Tayang sampai waktu Postingan Pertama tiba. APK versi sebelumnya disimpan untuk kemungkinan rollback. Proyek Kotlin dikompilasi dengan `assembleDebug` dan tanda tangan APK diverifikasi. Antarmuka penyimpanan juga diuji dengan simulasi di Chromium, **tetapi APK dan pemilih folder belum diuji pada emulator atau HP Android nyata**. Gunakan data contoh, bukan satu-satunya salinan data penting.
+`releases/Yukcation-Threads-v0.4.0.apk` adalah APK release untuk penggunaan pribadi, bukan build debug. APK tidak debuggable dan ditandatangani dengan sertifikat yang sama seperti APK uji v0.2 dan v0.3. Nomor versi meningkat sehingga seharusnya bisa dipasang sebagai update di atas v0.2/v0.3; tetap ekspor backup JSON sebelum memperbarui. APK uji pertama memakai sertifikat berbeda.
 
-APK ini membutuhkan Android 8.0 atau lebih baru (API 26). Penampil dashboard adalah WebView yang memuat aset lokal; tautan keluar dibuka di browser. Fitur posting ke Threads tetap manual.
+Build release dan pemeriksaan lint berhasil; tanda tangan dan nomor versi sudah diperiksa. Antarmuka dan animasi diuji di Chromium, tetapi APK dan penyimpanan belum diuji pada emulator atau HP Android nyata di lingkungan ini. Gunakan data contoh dan simpan backup di tempat aman. Memerlukan Android 8.0 (API 26) atau lebih baru.
 
-## Penting jika sudah memasang versi uji sebelumnya
+## Animasi dan status
 
-Versi 0.3 dan 0.2 menggunakan tanda tangan debug yang sama sehingga 0.3 dapat dipasang sebagai pembaruan dari 0.2. Versi 0.1 (`Yukcation-Threads-UJI-debug.apk`) ditandatangani dengan kunci berbeda dan tidak dapat langsung diperbarui ke 0.3. **Sebelum menghapus versi sebelumnya**, ekspor backup JSON lewat Lainnya dan pastikan file backup tersimpan di lokasi aman. Setelah itu, hapus aplikasi lama, pasang v0.3, pilih ulang folder lokal, lalu periksa data. Jika diperlukan, impor backup JSON. Jangan mengandalkan folder lokal sebagai satu-satunya salinan.
+Animasi kartu dibuat lebih lambat, dan perpindahan dilakukan sesudah frame animasi dimulai. Aplikasi secara default menghormati pengaturan sistem yang mengurangi gerakan. Jika animasi tidak terlihat dan kamu ingin tetap menggunakannya, buka Pengaturan dan aktifkan **Tetap tampilkan animasi kartu saat sistem mengurangi gerakan**.
 
-Kunci debug untuk versi 0.2 dan 0.3 tersimpan di `.debug/debug.keystore` agar build debug berikutnya bisa menggunakan identitas yang sama selama file itu dipertahankan. File ini diabaikan Git dan hanya untuk pengujian; jangan gunakan atau publikasikan sebagai kunci rilis.
+Atur tanggal mulai Hari 1. Tombol Sudah Tayang aktif saat waktu posting pertama tiba, menggunakan jam perangkat dan zona WIB; tanpa tanggal mulai tombol tetap nonaktif. Perubahan status tidak memposting atau membatalkan jadwal di Threads.
 
-## Mencoba APK
+## Mencoba APK dan menyimpan data
 
-1. Unduh APK uji ke HP dan pasang. Android mungkin meminta izin pemasangan dari aplikasi yang mengunduh file. Izin tersebut bisa dimatikan lagi sesudahnya.
-2. Saat diminta pilih folder, buat/pilih subfolder penyimpanan internal seperti `Documents/Yukcation-Threads/`, lalu berikan izin baca/tulis. Pemilih Android dan nama tampilan bisa berbeda menurut perangkat. Aplikasi saat ini hanya menerima provider penyimpanan eksternal bawaan Android, bukan provider Google Drive.
-3. Jika folder kosong, gunakan tombol muat 42 kartu contoh. Untuk data browser, ekspor backup JSON dari browser kemudian impor melalui menu Lainnya di aplikasi. Jangan mengganti backup asli selama pengujian.
-4. Atur tanggal mulai Hari 1. Tombol Sudah Tayang aktif saat waktu posting pertama tiba, menggunakan jam perangkat dan zona WIB; tanpa tanggal mulai tombol tetap nonaktif. Uji perubahan status lalu tutup dan buka kembali aplikasi; pastikan status dan isi tetap ada. Uji tambah, ubah, hapus, ekspor dan impor backup serta cabut izin folder. Bila gagal simpan, jangan tutup aplikasi sebelum mengekspor backup atau memperbaiki akses dan menekan Coba simpan.
-5. Laporkan pesan kesalahan dan model/versi Android. Folder yang dipilih tidak boleh diubah sembarangan oleh aplikasi lain saat aplikasi terbuka.
+1. Ekspor backup JSON sebelum memperbarui. Pasang APK di atas v0.2 atau v0.3. Jika Android meminta izin pemasangan dari aplikasi pengunduh, izin dapat dimatikan kembali sesudahnya.
+2. Jika diminta, pilih folder penyimpanan internal seperti `Documents/Yukcation-Threads/` dan izinkan baca/tulis. Pilihan dan nama menu berbeda menurut perangkat.
+3. Jika folder kosong, muat 42 kartu contoh atau impor backup JSON. Data browser/preview dan APK tidak otomatis sama.
+4. Uji perubahan status, tutup dan buka kembali aplikasi, lalu periksa datanya. Uji tambah, ubah, hapus, ekspor/impor, pencabutan izin folder, dan pembaruan aplikasi. Jika gagal simpan, jangan tutup aplikasi sebelum mengekspor backup atau memperbaiki akses dan menekan Coba simpan.
 
-## Cara penyimpanan lokal
+Folder yang dipilih memakai dua snapshot (`threads-bank-a.json` dan `threads-bank-b.json`) dengan revisi dan checksum. Versi baru dibaca kembali untuk verifikasi. Jika data rusak atau akses tidak tersedia, aplikasi tidak menganggapnya data kosong. Jika keduanya tidak bisa dibuka, pilih folder kosong lain lalu impor backup JSON; jangan hapus file lama sebelum membuat salinan aman.
 
-Aplikasi mencoba menyimpan ke folder yang dipilih dengan dua file snapshot (`threads-bank-a.json` dan `threads-bank-b.json`), revisi, serta checksum. Snapshot sebelumnya dipertahankan saat menulis versi berikutnya; penulisan baru dibaca kembali dan diverifikasi. Folder kosong tidak menghapus penyimpanan lain. Jika data rusak atau akses tidak tersedia, aplikasi tidak menganggapnya data kosong dan tidak menimpa kedua snapshot. Jika kedua snapshot tidak bisa dibuka, pilih folder kosong lain dan impor backup JSON yang diekspor sebelumnya; jangan hapus file lama sebelum punya salinan aman.
+Perubahan yang gagal disimpan hanya ada dalam memori dan dapat hilang jika aplikasi ditutup. Memilih folder lain tidak memindahkan data otomatis. Backup JSON secara berkala tetap diperlukan. File folder ini tidak dienkripsi oleh aplikasi.
 
-Jika penyimpanan gagal, perubahan terakhir hanya ada dalam memori sampai berhasil disimpan atau diekspor dan dapat hilang jika proses/aplikasi ditutup. Jika memilih folder lain, data folder lama tidak dipindahkan otomatis. Perubahan eksternal yang terdeteksi perlu diselesaikan dengan mengekspor perubahan dalam memori dan membuka ulang aplikasi. Backup JSON secara berkala tetap diperlukan. File folder ini tidak dienkripsi oleh aplikasi.
+## Penandatanganan dan Google Drive
 
-## Google Drive dan rilis
+Untuk memenuhi permintaan update tanpa instal ulang, v0.4 memakai kunci yang semula dibuat sebagai kunci debug. **Kunci ini tidak direkomendasikan untuk distribusi publik/Play Store.** Jangan unggah atau bagikan private key. Kunci lokal `android/.debug/debug.keystore` dikecualikan dari Git; simpan salinan aman secara privat. Tanpa kunci tersebut, APK berikutnya tidak dapat dipasang sebagai update dengan identitas yang sama. GitHub hanya berisi APK yang sudah ditandatangani, bukan kuncinya.
 
-Upload dan update file yang sama secara langsung di Google Drive **belum diimplementasikan**. Dialog ekspor sistem hanya menyimpan file ke lokasi yang dipilih; jangan anggap sebagai sinkronisasi atau update file Drive otomatis.
-
-Sebelum rilis: implementasikan autentikasi dan OAuth Google, scope minimal, penyimpanan ID backup Drive, deteksi konflik sebelum update, serta uji tanpa internet dan izin yang dicabut. Tambahkan pengujian perangkat nyata untuk folder, snapshot, pemulihan, impor/ekspor, aplikasi ditutup paksa, dan upgrade. Untuk distribusi, buat APK rilis dengan kunci penandatanganan yang disimpan aman dan tidak dimasukkan ke repositori.
-
-APK ini memakai kunci debug, bukan kunci rilis. Versi berikutnya bisa diperbarui langsung hanya jika memakai kunci debug yang sama; ekspor cadangan JSON sebelum mengganti atau menghapus instalasi.
+Upload/update Google Drive langsung dari aplikasi belum diimplementasikan. Dialog ekspor sistem hanya menyimpan file ke lokasi yang dipilih dan bukan sinkronisasi otomatis. Untuk distribusi yang lebih luas, siapkan kunci rilis tersendiri, autentikasi Drive, deteksi konflik, serta pengujian nyata. Mengganti kunci tanpa mekanisme rotasi yang kompatibel biasanya memerlukan instal ulang dan pemulihan backup.
 
 ## Build dari sumber
 
-1. Biarkan folder `android/` berada di dalam `threads-dashboard/`, sejajar dengan `index.html`, `seed.json`, `fonts/`, dan `icons/`.
-2. Buka `threads-dashboard/android` di Android Studio dengan JDK 17 atau 21 dan Android SDK Platform 35.
-3. Jalankan `./gradlew assembleDebug` (Windows `gradlew.bat assembleDebug`). Hasil build ada di `app/build/outputs/apk/debug/`.
+1. Biarkan folder `android/` berada dalam `threads-dashboard/` di samping `index.html`, `seed.json`, `fonts/`, dan `icons/`.
+2. Buka folder `android` di Android Studio dengan JDK 17 atau 21 dan Android SDK Platform 35.
+3. Jalankan `./gradlew assembleRelease` (Windows: `gradlew.bat assembleRelease`) untuk membuat APK release **belum ditandatangani**. Agar cocok sebagai update v0.2/v0.3/v0.4, penandatanganan harus menggunakan kunci yang sama secara privat; jangan unggah kunci. Workflow GitHub hanya mempublikasikan APK yang sudah ditandatangani, bukan membangun atau menandatangani ulang.
