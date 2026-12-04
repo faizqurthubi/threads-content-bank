@@ -1,6 +1,6 @@
 // Service worker: cache-first app shell so the dashboard opens with no network.
 // Bump CACHE_NAME whenever index.html changes so clients pick up the new file.
-const CACHE_NAME = 'threads-bank-shell-v10';
+const CACHE_NAME = 'threads-bank-shell-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -14,12 +14,18 @@ const ASSETS = [
   './icons/icon-512.png'
 ];
 
+// A new version stays in 'waiting' so the page can prompt the user to reload
+// (see the update toast in index.html) instead of silently serving the old
+// shell. It activates as soon as the page posts SKIP_WAITING.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
